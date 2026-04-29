@@ -55,8 +55,8 @@
       ansible.builtin.user:
         name: "{{ item }}"
         password_lock: true
-      loop:
-        - "{{ discovered_empty_password_acct.stdout_lines }}"
+        create_home: false
+      loop: "{{ discovered_empty_password_acct.stdout_lines }}"
       loop_control:
         label: "{{ item }}"
 
